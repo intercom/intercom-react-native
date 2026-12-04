@@ -3,8 +3,8 @@ require "json"
 require File.join(__dir__, "ios", "intercom_ios_sdk")
 
 package = JSON.parse(File.read(File.join(__dir__, "package.json")))
-intercom_ios_sdk_version = "19.13.0"
-intercom_ios_sdk_sha256 = "1d47bb7554eda86242f3c1bf3d37a8abf94afc1d9a5afaf0a036663ff21900ef"
+intercom_ios_sdk_version = "19.14.0"
+intercom_ios_sdk_sha256 = "e74333d0fa9f8b329b1aaf64b9acf98c83fa20690910d787f4365a8619f2f601"
 
 Pod::Spec.new do |s|
   s.name         = "intercom-react-native"
