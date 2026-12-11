@@ -98,6 +98,23 @@ jobs:
           command: |
             yarn prepare
 
+  android-lockfile:
+    docker:
+      - image: cimg/android:2026.11
+    working_directory: ~/project
+    steps:
+      - attach_project
+      - run:
+          name: Check android/gradle.lockfile is current
+          command: |
+            cd android
+            cp gradle.lockfile /tmp/committed.lockfile
+            ./gradlew --no-daemon dependencies --write-locks > /dev/null
+            diff -u /tmp/committed.lockfile gradle.lockfile || {
+              echo "android/gradle.lockfile is stale. Run 'yarn install', then in android/: ./gradlew dependencies --write-locks"
+              exit 1
+            }
+
   pod-install:
     <<: *macos_config
     steps:
@@ -137,6 +154,10 @@ workflows:
           requires:
             - install-dependencies
       - build-package:
+          <<: *run_always
+          requires:
+            - install-dependencies
+      - android-lockfile:
           <<: *run_always
           requires:
             - install-dependencies

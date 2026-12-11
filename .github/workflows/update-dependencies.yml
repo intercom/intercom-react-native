@@ -302,6 +302,9 @@ jobs:
             fi
 
             git add android/build.gradle
+
+            (cd android && ./gradlew --no-daemon dependencies --write-locks > /dev/null)
+            git add android/gradle.lockfile
           fi
 
           # Determine version bump type using semver script

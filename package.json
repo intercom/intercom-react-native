@@ -42,6 +42,8 @@
     "!android/gradle",
     "!android/gradlew",
     "!android/gradlew.bat",
+    "!android/gradle.lockfile",
+    "!android/gradle.properties",
     "!android/local.properties",
     "!**/__tests__",
     "!**/__fixtures__",

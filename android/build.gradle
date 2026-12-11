@@ -20,7 +20,7 @@ buildscript {
 
     dependencies {
       classpath("com.android.tools.build:gradle:8.9.0")
-      classpath("org.jetbrains.kotlin:kotlin-gradle-plugin")
+      classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
     }
   }
 }
@@ -86,4 +86,25 @@ dependencies {
   implementation "com.google.firebase:firebase-messaging:24.1.2"
   implementation 'io.intercom.android:intercom-sdk:19.1.0'
   implementation 'io.intercom.android:intercom-sdk-ui:19.1.0'
+}
+
+// Socket resolves Gradle dependencies only from a lockfile. Locking applies only when this
+// library builds on its own, never inside an app. To regenerate after a dependency change:
+// yarn install, then in android/: ./gradlew dependencies --write-locks
+if (project == rootProject) {
+  dependencyLocking {
+    lockAllConfigurations()
+  }
+
+  // Apps get this substitution from the React Native Gradle plugin; without it, `+` resolves
+  // the 2016 react-native 0.20.1 artifact from Maven Central.
+  def reactNativePackage = file('../node_modules/react-native/package.json')
+  if (reactNativePackage.exists()) {
+    def reactNativeVersion = new groovy.json.JsonSlurper().parse(reactNativePackage).version
+    configurations.configureEach {
+      resolutionStrategy.dependencySubstitution {
+        substitute(module('com.facebook.react:react-native')).using(module("com.facebook.react:react-android:$reactNativeVersion"))
+      }
+    }
+  }
 }
