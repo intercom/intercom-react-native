@@ -286,6 +286,21 @@ export type IntercomType = {
   setThemeMode(themeMode: ThemeModeType): Promise<boolean>;
 
   /**
+   * Sets which Messenger style your app shows. Call this when your app launches.
+   *
+   * By default, the Messenger shows the style whose App ID matches your app's bundle ID (iOS) or
+   * package name (Android), or your default style if none matches. Use this to choose a different
+   * style, for example when one app serves several brands. A style ID that doesn't match one of
+   * your mobile Messenger styles is ignored.
+   *
+   * The style ID is kept across app launches and when the user logs out. If you change it while a
+   * user is logged in, the new style is shown the next time the Messenger opens.
+   *
+   * @param messengerStyleId The ID of the Messenger style to show. Pass `null` or an empty string to clear it.
+   */
+  setMessengerStyleId(messengerStyleId: string | null): Promise<boolean>;
+
+  /**
    Sets a JWT token for the user, necessary for using the Messenger
    when Messenger Security is enforced. This is an improvement to Identity Verification.
 
@@ -432,6 +447,8 @@ const Intercom: IntercomType = {
   sendTokenToIntercom: (token) => IntercomModule.sendTokenToIntercom(token),
   setLogLevel: (logLevel) => IntercomModule.setLogLevel(logLevel),
   setThemeMode: (themeMode) => IntercomModule.setThemeMode(themeMode),
+  setMessengerStyleId: (messengerStyleId) =>
+    IntercomModule.setMessengerStyleId(messengerStyleId),
   setUserJwt: (jwt) => IntercomModule.setUserJwt(jwt),
   setUserJwtProvider: (provider) => {
     userJwtRequestSubscription?.remove();

@@ -25,6 +25,7 @@ NSString *SET_AUTH_TOKENS = @"110";
 NSString *INITIALIZE_ERROR = @"111";
 NSString *SET_USER_JWT_PROVIDER = @"112";
 NSString *REMOVE_USER_JWT_PROVIDER = @"113";
+NSString *SET_MESSENGER_STYLE_ID = @"211";
 NSString *SEND_TOKEN_TO_INTERCOM = @"302";
 NSString *FETCH_HELP_CENTER_COLLECTIONS = @"901";
 NSString *FETCH_HELP_CENTER_COLLECTION = @"902";
@@ -526,6 +527,17 @@ RCT_EXPORT_METHOD(setThemeMode:(NSString *)themeMode
         resolve(@(YES));
     } @catch (NSException *exception) {
         reject(@"SET_THEME_MODE", @"Error in setThemeMode", [self exceptionToError:exception :@"SET_THEME_MODE" :@"setThemeMode"]);
+    }
+};
+
+RCT_EXPORT_METHOD(setMessengerStyleId:(NSString *)messengerStyleId
+                  resolver:(RCTPromiseResolveBlock)resolve
+                  rejecter:(RCTPromiseRejectBlock)reject) {
+    @try {
+        [Intercom setMessengerStyleId:messengerStyleId];
+        resolve(@(YES));
+    } @catch (NSException *exception) {
+        reject(SET_MESSENGER_STYLE_ID, @"Error in setMessengerStyleId", [self exceptionToError:exception :SET_MESSENGER_STYLE_ID :@"setMessengerStyleId"]);
     }
 };
 

@@ -595,6 +595,18 @@ public class IntercomModule extends NativeIntercomSpecSpec {
   }
 
   @ReactMethod
+  public void setMessengerStyleId(@Nullable String messengerStyleId, Promise promise) {
+    try {
+      Intercom.client().setMessengerStyleId(messengerStyleId);
+      promise.resolve(true);
+    } catch (Exception err) {
+      Log.e(NAME, "setMessengerStyleId error:");
+      Log.e(NAME, err.toString());
+      promise.reject(IntercomErrorCodes.SET_MESSENGER_STYLE_ID, "Error in setMessengerStyleId: " + err.toString());
+    }
+  }
+
+  @ReactMethod
   public void setUserJwt(String jwt, Promise promise) {
     try {
       Intercom.client().setUserJwt(jwt);
