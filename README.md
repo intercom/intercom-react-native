@@ -1244,7 +1244,7 @@ be visible.
 
 ---
 
-### `Intercom.setMessengerStyleId(messengerStyleId)`
+### `Intercom.setMessengerStyleId(styleId)`
 
 Sets which Messenger style your app shows. Call this when your app launches.
 
@@ -1257,9 +1257,9 @@ style is shown the next time the Messenger opens.
 
 ### Options
 
-| Name             | Type             | Required |
-| ---------------- | ---------------- | -------- |
-| messengerStyleId | string \| `null` | yes      |
+| Name    | Type             | Required |
+| ------- | ---------------- | -------- |
+| styleId | string \| `null` | yes      |
 
 Pass `null` or an empty string to clear it.
 

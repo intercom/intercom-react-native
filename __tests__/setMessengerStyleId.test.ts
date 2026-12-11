@@ -16,14 +16,10 @@ describe('setMessengerStyleId', () => {
 
   test.each(['brand-a', null])(
     'passes %p to the native module',
-    async (messengerStyleId) => {
-      await expect(
-        Intercom.setMessengerStyleId(messengerStyleId)
-      ).resolves.toBe(true);
+    async (styleId) => {
+      await expect(Intercom.setMessengerStyleId(styleId)).resolves.toBe(true);
 
-      expect(IntercomModule.setMessengerStyleId).toHaveBeenCalledWith(
-        messengerStyleId
-      );
+      expect(IntercomModule.setMessengerStyleId).toHaveBeenCalledWith(styleId);
     }
   );
 });
