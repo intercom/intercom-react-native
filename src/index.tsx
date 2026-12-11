@@ -286,6 +286,14 @@ export type IntercomType = {
   setThemeMode(themeMode: ThemeModeType): Promise<boolean>;
 
   /**
+   * Set which Messenger style to show, instead of the one whose App ID matches your package name or bundle ID.
+   * @note Call this when your app launches. Unknown style IDs are ignored.
+   *
+   * @param styleId The ID of the Messenger style to show. Pass null or an empty string to clear it.
+   */
+  setMessengerStyleId(styleId: string | null): Promise<boolean>;
+
+  /**
    Sets a JWT token for the user, necessary for using the Messenger
    when Messenger Security is enforced. This is an improvement to Identity Verification.
 
@@ -432,6 +440,7 @@ const Intercom: IntercomType = {
   sendTokenToIntercom: (token) => IntercomModule.sendTokenToIntercom(token),
   setLogLevel: (logLevel) => IntercomModule.setLogLevel(logLevel),
   setThemeMode: (themeMode) => IntercomModule.setThemeMode(themeMode),
+  setMessengerStyleId: (styleId) => IntercomModule.setMessengerStyleId(styleId),
   setUserJwt: (jwt) => IntercomModule.setUserJwt(jwt),
   setUserJwtProvider: (provider) => {
     userJwtRequestSubscription?.remove();

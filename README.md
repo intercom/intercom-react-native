@@ -1244,6 +1244,31 @@ be visible.
 
 ---
 
+### `Intercom.setMessengerStyleId(styleId)`
+
+Sets which Messenger style your app shows. Call this when your app launches.
+
+By default, the Messenger shows the style whose App ID matches your app's bundle ID (iOS) or package name (Android), or
+your default style if none matches. Use this to choose a different style, for example when one app serves several
+brands. A style ID that doesn't match one of your mobile Messenger styles is ignored.
+
+The style ID is kept across app launches and when the user logs out. If you change it while a user is logged in, the new
+style is shown the next time the Messenger opens.
+
+### Options
+
+| Name    | Type             | Required |
+| ------- | ---------------- | -------- |
+| styleId | string \| `null` | yes      |
+
+Pass `null` or an empty string to clear it.
+
+### Returns
+
+`Promise<boolean>`
+
+---
+
 ### `Intercom.setBottomPadding(bottomPadding)`
 
 Set the bottom padding of in app messages and the launcher.

@@ -84,6 +84,7 @@ export interface Spec extends TurboModule {
   sendTokenToIntercom(token: string): Promise<boolean>;
   setLogLevel(logLevel: string): Promise<boolean>;
   setThemeMode(themeMode: string): Promise<boolean>;
+  setMessengerStyleId(styleId: string | null): Promise<boolean>;
   setUserJwt(jwt: string): Promise<boolean>;
   setUserJwtProvider(): Promise<boolean>;
   removeUserJwtProvider(): Promise<boolean>;

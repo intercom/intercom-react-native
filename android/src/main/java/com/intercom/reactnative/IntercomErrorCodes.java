@@ -23,6 +23,7 @@ public class IntercomErrorCodes {
   public static final String SET_LAUNCHER_VISIBILITY = "208";
   public static final String SET_BOTTOM_PADDING = "209";
   public static final String SET_THEME_MODE = "210";
+  public static final String SET_MESSENGER_STYLE_ID = "211";
   public static final String SEND_TOKEN_TO_INTERCOM = "302";
   public static final String FETCH_HELP_CENTER_COLLECTIONS = "901";
   public static final String FETCH_HELP_CENTER_COLLECTION = "902";
