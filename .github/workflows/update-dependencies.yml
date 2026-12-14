@@ -302,6 +302,13 @@ jobs:
             fi
 
             git add android/build.gradle
+
+            (cd android && ./gradlew --no-daemon dependencies --write-locks > "$RUNNER_TEMP/dependencies.txt")
+            if grep FAILED "$RUNNER_TEMP/dependencies.txt"; then
+              echo "❌ Some Android dependencies did not resolve. Is $ANDROID_NEW_VERSION on Maven Central yet?"
+              exit 1
+            fi
+            git add android/gradle.lockfile
           fi
 
           # Determine version bump type using semver script

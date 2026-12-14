@@ -20,7 +20,6 @@ buildscript {
 
     dependencies {
       classpath("com.android.tools.build:gradle:8.9.0")
-      classpath("org.jetbrains.kotlin:kotlin-gradle-plugin")
     }
   }
 }
@@ -86,4 +85,26 @@ dependencies {
   implementation "com.google.firebase:firebase-messaging:24.1.2"
   implementation 'io.intercom.android:intercom-sdk:19.1.0'
   implementation 'io.intercom.android:intercom-sdk-ui:19.1.0'
+}
+
+// Dependency scanners need a lockfile to see resolved versions. Locking applies only when this
+// library builds on its own, and only to its compile and runtime classpaths, not build tooling.
+// To regenerate after a dependency change: yarn install, then in android/: ./gradlew dependencies --write-locks
+if (project == rootProject) {
+  configurations.matching { it.name.endsWith('CompileClasspath') || it.name.endsWith('RuntimeClasspath') }.configureEach {
+    resolutionStrategy.activateDependencyLocking()
+  }
+
+  // Apps get this substitution from the React Native Gradle plugin; without it, `+` resolves
+  // an obsolete artifact from Maven Central instead of the installed React Native.
+  def reactNativePackage = file('../node_modules/react-native/package.json')
+  if (!reactNativePackage.exists()) {
+    throw new GradleException("Run 'yarn install' first: ${reactNativePackage} is missing")
+  }
+  def reactNativeVersion = new groovy.json.JsonSlurper().parse(reactNativePackage).version
+  configurations.configureEach {
+    resolutionStrategy.dependencySubstitution {
+      substitute(module('com.facebook.react:react-native')).using(module("com.facebook.react:react-android:$reactNativeVersion"))
+    }
+  }
 }
