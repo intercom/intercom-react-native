@@ -22,6 +22,7 @@ import {
 import type { IntercomPluginProps, IntercomRegion } from './@types';
 import { withIntercomPushNotification } from './withPushNotifications';
 import { withIosLocationPermission } from './withIosLocationPermission';
+import { withIosCustomSchemeLinks } from './withIosCustomSchemeLinks';
 
 const mainApplication: ConfigPlugin<IntercomPluginProps> = (_config, props) =>
   withMainApplication(_config, (config) => {
@@ -158,6 +159,7 @@ const withIntercomIOS: ConfigPlugin<IntercomPluginProps> = (config, props) => {
   let newConfig = appDelegate(config, props);
   newConfig = infoPlist(newConfig, props);
   newConfig = withIosLocationPermission(newConfig, props);
+  newConfig = withIosCustomSchemeLinks(newConfig);
   return newConfig;
 };
 
