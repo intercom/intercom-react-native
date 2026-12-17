@@ -796,6 +796,13 @@ The Expo plugin automatically generates a `FirebaseMessagingService` for Android
 }
 ```
 
+The plugin also sets `IntercomOpenCustomSchemeLinksInScene` to `true`, so links to your app's scheme tapped in the Messenger reach your scene delegate. Without Expo, if your app uses a scene delegate, add it to your `Info.plist` yourself:
+
+```xml
+<key>IntercomOpenCustomSchemeLinksInScene</key>
+<true/>
+```
+
 #### iOS: Universal Link
 
 ```json
